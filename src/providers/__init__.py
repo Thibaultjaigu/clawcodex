@@ -160,6 +160,22 @@ PROVIDER_INFO: dict[str, ProviderInfo] = {
             "x-ai/grok-2",
         ],
     },
+    "requesty": {
+        "label": "Requesty (multi-vendor router)",
+        "default_base_url": "https://router.requesty.ai/v1",
+        "default_model": "openai/gpt-4o-mini",
+        "available_models": [
+            # OpenAI
+            "openai/gpt-4o-mini",
+            "openai/gpt-4o",
+            # Anthropic
+            "anthropic/claude-sonnet-4-5",
+            # Google
+            "google/gemini-2.5-flash",
+            # DeepSeek
+            "deepseek/deepseek-chat",
+        ],
+    },
 }
 
 
@@ -248,6 +264,10 @@ def get_provider_class(provider_name: str):
         from .openrouter_provider import OpenRouterProvider
 
         return OpenRouterProvider
+    if provider_name == "requesty":
+        from .requesty_provider import RequestyProvider
+
+        return RequestyProvider
     if provider_name == "deepseek":
         from .deepseek_provider import DeepSeekProvider
 
@@ -273,6 +293,7 @@ _BUILTIN_ENV_VARS: dict[str, tuple[str, ...]] = {
     "openai": ("OPENAI_API_KEY",),
     "deepseek": ("DEEPSEEK_API_KEY",),
     "openrouter": ("OPENROUTER_API_KEY",),
+    "requesty": ("REQUESTY_API_KEY",),
     "zai": ("ZAI_API_KEY", "Z_AI_API_KEY"),
     "minimax": ("MINIMAX_API_KEY",),
     "gemini": ("GEMINI_API_KEY", "GOOGLE_API_KEY"),

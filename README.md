@@ -194,7 +194,7 @@ ClawCodex’s main advantage is **multi-provider support**: while Claude Code ta
 ```python
 providers = [
     # Native / bespoke wire formats
-    "anthropic", "minimax", "deepseek", "zai", "openrouter", "openai", "gemini",
+    "anthropic", "minimax", "deepseek", "zai", "openrouter", "requesty", "openai", "gemini",
     # OpenAI-compatible vendors
     "nvidia-nim", "atlascloud", "wanjie-ark", "volcengine", "xiaomi-mimo",
     "novita", "fireworks", "siliconflow", "siliconflow-cn", "arcee", "moonshot",
@@ -272,7 +272,7 @@ clawcodex --allow-dangerously-skip-permissions         # allow /permission-mode 
 |--------|--------|-------------|
 | CLI Entry | ✅ | `clawcodex`, `clawcodex tui`, `login`, `config`, `-p` / `--print`, `--version` |
 | Interactive UI | ✅ | TypeScript Ink TUI (terminal client over a Python agent-server child); slash commands, @-file mentions, themes, permission dialog |
-| Multi-Provider | ✅ | 25 providers — Anthropic, OpenAI, Gemini, Z.ai GLM, Minimax, OpenRouter, DeepSeek, plus an OpenAI-compatible provider registry (NVIDIA NIM, Together, Novita, Fireworks, SiliconFlow, Moonshot/Kimi, DeepInfra, Hugging Face, Volcengine, StepFun, Arcee, AtlasCloud, Xiaomi MiMo, Wanjie Ark) and local servers (Ollama, vLLM, SGLang). Anthropic→OpenAI image / document block translation for vision-capable OpenAI-compat backends; per-provider API-key env-var fallback |
+| Multi-Provider | ✅ | 26 providers — Anthropic, OpenAI, Gemini, Z.ai GLM, Minimax, OpenRouter, Requesty, DeepSeek, plus an OpenAI-compatible provider registry (NVIDIA NIM, Together, Novita, Fireworks, SiliconFlow, Moonshot/Kimi, DeepInfra, Hugging Face, Volcengine, StepFun, Arcee, AtlasCloud, Xiaomi MiMo, Wanjie Ark) and local servers (Ollama, vLLM, SGLang). Anthropic→OpenAI image / document block translation for vision-capable OpenAI-compat backends; per-provider API-key env-var fallback |
 | Session Persistence | ✅ | Save/load sessions locally |
 | Agent Loop | ✅ | Tool calling loop with streaming and headless mode |
 | Skill System | ✅ | SKILL.md-based slash-command skills with args + tool limits |
@@ -337,7 +337,7 @@ clawcodex login
 
 This flow will:
 
-1. ask you to choose a provider: anthropic / openai / gemini / zai / minimax / openrouter / deepseek, or any OpenAI-compatible vendor (together, novita, fireworks, moonshot, nvidia-nim, siliconflow, deepinfra, huggingface, …) and local servers (ollama / vllm / sglang)
+1. ask you to choose a provider: anthropic / openai / gemini / zai / minimax / openrouter / requesty / deepseek, or any OpenAI-compatible vendor (together, novita, fireworks, moonshot, nvidia-nim, siliconflow, deepinfra, huggingface, …) and local servers (ollama / vllm / sglang)
 2. ask for that provider's API key
 3. optionally save a custom base URL
 4. optionally save a default model
@@ -373,6 +373,11 @@ The configuration file is saved in `~/.clawcodex/config.json`. Example structure
       "api_key": "your-api-key",
       "base_url": "https://openrouter.ai/api/v1",
       "default_model": "deepseek/deepseek-v4-pro"
+    },
+    "requesty": {
+      "api_key": "your-api-key",
+      "base_url": "https://router.requesty.ai/v1",
+      "default_model": "openai/gpt-4o-mini"
     },
     "deepseek": {
       "api_key": "your-api-key",

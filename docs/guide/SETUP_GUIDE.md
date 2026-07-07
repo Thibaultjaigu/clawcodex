@@ -7,7 +7,7 @@ Detailed installation and configuration for **clawcodex**. For a quick overview,
 - **Python 3.10+** (3.11 recommended)
 - **git**
 - **[uv](https://github.com/astral-sh/uv)** (recommended) or `pip`
-- An API key for at least one supported provider: Anthropic, OpenAI, Z.ai (GLM), MiniMax, OpenRouter, or DeepSeek
+- An API key for at least one supported provider: Anthropic, OpenAI, Z.ai (GLM), MiniMax, OpenRouter, Requesty, or DeepSeek
 
 ## 1. Clone and install
 
@@ -43,7 +43,7 @@ clawcodex login
 
 This walks you through:
 
-1. choosing a provider — `anthropic` / `openai` / `zai` / `minimax` / `openrouter` / `deepseek`
+1. choosing a provider — `anthropic` / `openai` / `zai` / `minimax` / `openrouter` / `requesty` / `deepseek`
 2. entering that provider's API key
 3. optionally setting a custom base URL
 4. optionally setting a default model
@@ -89,9 +89,12 @@ Create `~/.clawcodex/config.json` (only the providers you actually use are requi
 | `zai` | `https://api.z.ai/api/coding/paas/v4` | `glm-5.2` (also `glm-5.1`) |
 | `minimax` | `https://api.minimaxi.com/anthropic` | `MiniMax-M2.7` |
 | `openrouter` | `https://openrouter.ai/api/v1` | `deepseek/deepseek-v4-pro` |
+| `requesty` | `https://router.requesty.ai/v1` | `openai/gpt-4o-mini` |
 | `deepseek` | `https://api.deepseek.com` | `deepseek-v4-pro` |
 
 > **Z.ai (GLM):** clawcodex uses Z.ai's OpenAI-compatible GLM Coding Plan at `https://api.z.ai/api/coding/paas/v4`, serving `GLM-5.1` (stable) and `GLM-5.2` (preview). The legacy provider name `glm` is still accepted as an alias for `zai`. Get a key at <https://z.ai/>.
+
+> **Requesty:** clawcodex uses Requesty's OpenAI-compatible multi-vendor router at `https://router.requesty.ai/v1`, with `provider/model` ids (e.g. `openai/gpt-4o-mini`, `openai/gpt-4o`, `anthropic/claude-sonnet-4-5`, `google/gemini-2.5-flash`, `deepseek/deepseek-chat`). Authenticate with `Authorization: Bearer <key>` (env var `REQUESTY_API_KEY`); the optional `HTTP-Referer` / `X-Title` attribution headers are honored via `REQUESTY_HTTP_REFERER` / `REQUESTY_X_TITLE`. Get a key at <https://app.requesty.ai/api-keys>. See <https://requesty.ai>.
 
 ## 4. Run
 

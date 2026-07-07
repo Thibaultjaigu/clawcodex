@@ -454,7 +454,7 @@ Examples:
         '--provider',
         type=str,
         default=None,
-        help='Override the provider (anthropic, openai, zai, minimax, openrouter, deepseek)',
+        help='Override the provider (anthropic, openai, zai, minimax, openrouter, requesty, deepseek)',
     )
     noninteractive.add_argument(
         '--allowed-tools',
